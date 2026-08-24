@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Life Hub - Hosur</title>
+<style>
+body{font-family: Arial; background:#0f172a; color:white; padding:15px; text-align:center}
+.card{background:#1e293b; padding:20px; border-radius:15px; margin:15px 0}
+button{background:#3b82f6; color:white; border:none; padding:10px 20px; border-radius:8px; font-weight:bold}
+input{padding:10px; border-radius:8px; border:none; margin:5px; width:80%}
+h1{color:#38bdf8}
+</style>
+</head>
+<body>
+<h1>DAILY LIFE HUB 🔥</h1>
+<p>Hosur ku oru super app - by BITZ LAZER</p>
+
+<div class="card">
+<h2>🧮 Calculator</h2>
+<input type="number" id="n1" placeholder="Number 1">
+<input type="number" id="n2" placeholder="Number 2"><br><br>
+<button onclick="calc('add')">Add</button>
+<button onclick="calc('sub')">Sub</button>
+<button onclick="calc('mul')">Mul</button>
+<button onclick="calc('div')">Div</button>
+<h3 id="res">Result: -</h3>
+</div>
+
+<div class="card">
+<h2>🌤️ Hosur Weather</h2>
+<p>Today: 28°C - Cloudy ⛅</p>
+<p>Hosur, Tamil Nadu</p>
+</div>
+
+<div class="card">
+<h2>✅ My Tasks</h2>
+<input type="text" id="task" placeholder="Innaiku enna pannanum?">
+<button onclick="addTask()">Add</button>
+<ul id="list" style="text-align:left"></ul>
+</div>
+
+<script>
+function calc(t){
+ let a=parseFloat(document.getElementById('n1').value);
+ let b=parseFloat(document.getElementById('n2').value);
+ let r=0;
+ if(t=='add') r=a+b;
+ if(t=='sub') r=a-b;
+ if(t=='mul') r=a*b;
+ if(t=='div') r=a/b;
+ document.getElementById('res').innerText="Result: "+r;
+}
+function addTask(){
+ let v=document.getElementById('task').value;
+ if(v){
+  let li=document.createElement('li');
+  li.innerText=v;
+  document.getElementById('list').appendChild(li);
+  document.getElementById('task').value="";
+ }
+}
+</script>
+</body>
+</html>
